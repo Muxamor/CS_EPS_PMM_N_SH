@@ -501,14 +501,15 @@ ErrorStatus PMM_ADS1015_average_meas(I2C_TypeDef *I2Cx, uint8_t I2C_ADS1015_addr
 
 	uint8_t i = 0;
 	uint8_t j = 0;
-	int8_t error_I2C = ERROR_N;
+	int8_t error_I2C = ERROR;
 	uint8_t conv_status = 0;
 	uint8_t timeout = 0;
 	float data = 0.0f;
 	float total_data = 0.0f;
+	uint8_t average_count=0;
 
 	i=0;
-	error_I2C = ERROR_N;
+	error_I2C = ERROR;
 
 	while( ( error_I2C != SUCCESS ) && ( i < pmm_i2c_attempt_conn ) ){///Read temperature.
 
@@ -524,14 +525,14 @@ ErrorStatus PMM_ADS1015_average_meas(I2C_TypeDef *I2Cx, uint8_t I2C_ADS1015_addr
 		#ifdef DEBUGprintf
 			Error_Handler();
 		#endif
-		return ERROR_N;
+		return ERROR;
 	}
 
 	for(j = 0; j < average_num; j++ ){
 
 		//Read INA231
 		i=0;
-		error_I2C = ERROR_N;
+		error_I2C = ERROR;
 
 		while( ( error_I2C != SUCCESS ) && ( i < pmm_i2c_attempt_conn ) ){///Read temperature.
 
@@ -547,7 +548,7 @@ ErrorStatus PMM_ADS1015_average_meas(I2C_TypeDef *I2Cx, uint8_t I2C_ADS1015_addr
 		if( error_I2C == SUCCESS ){
 
 			timeout = 0;
-			error_I2C = ERROR_N;
+			error_I2C = ERROR;
 			conv_status = 0;
 
 			while(!conv_status){
@@ -559,21 +560,31 @@ ErrorStatus PMM_ADS1015_average_meas(I2C_TypeDef *I2Cx, uint8_t I2C_ADS1015_addr
 					#ifdef DEBUGprintf
 						Error_Handler();
 					#endif
-					return ERROR_N;
+					return ERROR;
+				}
+			}
+
+			if(error_I2C == SUCCESS ){
+
+				if( ADS1015_read_Volts_float(I2Cx, I2C_ADS1015_addr, &data) == SUCCESS ){
+					total_data = total_data + data;
+					average_count= average_count + 1;
 				}
 			}
 			
-			ADS1015_read_Volts_float(I2Cx, I2C_ADS1015_addr, &data);
-			total_data = total_data + data;
 		}else{
 			#ifdef DEBUGprintf
 				Error_Handler();
 			#endif
-			return ERROR_N;
+			return ERROR;
 		}	
 	}
 
-	*average_data = total_data / (float)average_num;
+	if(average_count == 0){
+		return ERROR;
+	}
+
+	*average_data = total_data / (float)average_count;
 
 	return SUCCESS;
 }

@@ -405,7 +405,7 @@ ErrorStatus MAX17320_Read_VoltageReg (I2C_TypeDef *I2Cx, MAX17320_RegData *Struc
 	Struct->PCKP = (uint16_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x08, &Data);
-	Struct->MaxVCELL = (uint8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxVCELL = (uint8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinVCELL = (uint8_t) (Data & 0x00FF);
 
 	if (Error == 0) {
@@ -433,7 +433,7 @@ ErrorStatus MAX17320_Read_CurrentReg (I2C_TypeDef *I2Cx, MAX17320_RegData *Struc
 	Struct->AvgCurr = (int16_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x0A, &Data);
-	Struct->MaxCurr = (int8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxCurr = (int8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinCurr = (int8_t) (Data & 0x00FF);
 
 	if (Error == 0) {
@@ -461,7 +461,7 @@ ErrorStatus MAX17320_Read_TempReg (I2C_TypeDef *I2Cx, MAX17320_RegData *Struct) 
 	Struct->AvgTA = (int16_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x09, &Data);
-	Struct->MaxTemp = (int8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxTemp = (int8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinTemp = (int8_t) (Data & 0x00FF);
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x34, &Data);
 	Struct->DieTemp = (int16_t) (Data);
@@ -537,10 +537,10 @@ ErrorStatus MAX17320_Read_ChgParamReg (I2C_TypeDef *I2Cx, MAX17320_RegData *Stru
 	int8_t Error = 0;
 
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x28, &Data);
-	Struct->ChgCurr = (uint16_t) (Data);
+	Struct->ChgCurr = (int16_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x2A, &Data);
-	Struct->ChgVolt = (uint16_t) (Data);
+	Struct->ChgVolt = (int16_t) (Data);
 
 	if (Error == 0) {
 		return SUCCESS;
@@ -790,8 +790,8 @@ ErrorStatus MAX17320_Read_nGaugeInReg (I2C_TypeDef *I2Cx, MAX17320_RegDataEEPROM
 	Struct->FullSOCThr = (uint16_t) (Data & 0xFFF8) >> 3;
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0x9E, &Data);
-	Struct->VE = (uint16_t) (Data & 0xFFF8) >> 7;
-	Struct->VR = (uint8_t) (Data & 0xFFF8);
+	Struct->VE = (uint16_t) ((Data & 0xFF80) >> 7);
+	Struct->VR = (uint8_t) (Data & 0x00F8);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xB3, &Data);
 	Struct->DesignCap = (uint16_t) (Data);
@@ -1075,41 +1075,38 @@ ErrorStatus MAX17320_Read_nIDReg (I2C_TypeDef *I2Cx, MAX17320_RegDataEEPROME *St
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xBF, &Data);
 	Struct->ROMID3 = (uint16_t) (Data);
 	Data = 0;
-	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xBF, &Data);
-	Struct->ROMID3 = (uint16_t) (Data);
-	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xCC, &Data);
-	Struct->ManfName0 = (uint16_t) (Data);
+	Struct->ManfName0 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xCD, &Data);
-	Struct->ManfName1 = (uint16_t) (Data);
+	Struct->ManfName1 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xCE, &Data);
-	Struct->ManfName2 = (uint16_t) (Data);
+	Struct->ManfName2 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xE8, &Data);
-	Struct->SerNum0 = (uint16_t) (Data);
+	Struct->SerNum0 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xE9, &Data);
-	Struct->SerNum1 = (uint16_t) (Data);
+	Struct->SerNum1 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xEA, &Data);
-	Struct->SerNum2 = (uint16_t) (Data);
+	Struct->SerNum2 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xEB, &Data);
-	Struct->DevName0 = (uint16_t) (Data);
+	Struct->DevName0 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xEC, &Data);
-	Struct->DevName1 = (uint16_t) (Data);
+	Struct->DevName1 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xED, &Data);
-	Struct->DevName2 = (uint16_t) (Data);
+	Struct->DevName2 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xEE, &Data);
-	Struct->DevName3 = (uint16_t) (Data);
+	Struct->DevName3 = (uint8_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xEF, &Data);
-	Struct->DevName4 = (uint16_t) (Data);
+	Struct->DevName4 = (uint8_t) (Data);
 
 	if (Error == 0) {
 		return SUCCESS;
@@ -1259,7 +1256,7 @@ ErrorStatus MAX17320_Read_nProtectReg (I2C_TypeDef *I2Cx, MAX17320_RegDataEEPROM
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xD4, &Data);
 	Struct->Imbal = (Data & 0x001F);
 	Struct->Rmismatch = (Data & 0x03E0) >> 5;
-	Struct->BALCFG = (Data & 0x01C0) >> 10;
+	Struct->BALCFG = (Data & 0x1C00) >> 10;
 	Struct->Zener = (Data & 0x2000) >> 13;
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xDD, &Data);
@@ -1277,7 +1274,7 @@ ErrorStatus MAX17320_Read_nProtectReg (I2C_TypeDef *I2Cx, MAX17320_RegDataEEPROM
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xD8, &Data);
 	Struct->HotCOEF = (Data & 0x0007);
-	Struct->ColdCOEF = (Data & 0x0380) >> 3;
+	Struct->ColdCOEF = (Data & 0x0038) >> 3;
 	Struct->WarmCOEF = (Data & 0x00C0) >> 6;
 	Struct->RoomChgCurrent = (uint8_t)((Data & 0xFF00) >> 8);
 
@@ -1418,8 +1415,8 @@ ErrorStatus MAX17320_Read_DoubleReg (I2C_TypeDef *I2Cx, MAX17320_RegData *Struct
 	Struct->IChgTerm = (uint16_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x3A, &Data);
-	Struct->VE = (uint16_t) (Data & 0xFFF8) >> 7;
-	Struct->VR = (uint8_t) (Data & 0xFFF8);
+	Struct->VE = (uint16_t) ((Data & 0xFF80) >> 7);
+	Struct->VR = (uint8_t) (Data & 0x00F8);
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x12, &Data);
 	Struct->QRTable00 = (uint16_t) (Data);
 	Data = 0;
@@ -1491,18 +1488,18 @@ ErrorStatus MAX17320_Read_nDoubleReg (I2C_TypeDef *I2Cx, MAX17320_RegDataEEPROME
 	int8_t Error = 0;
 
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xA9, &Data);
-	Struct->FullCapRep = (int16_t) (Data);
+	Struct->FullCapRep = (uint16_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xAB, &Data);
-	Struct->MaxCurr = (int8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxCurr = (int8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinCurr = (int8_t) (Data & 0x00FF);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xAC, &Data);
-	Struct->MaxVCELL = (uint8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxVCELL = (uint8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinVCELL = (uint8_t) (Data & 0x00FF);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xAD, &Data);
-	Struct->MaxTemp = (int8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxTemp = (int8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinTemp = (int8_t) (Data & 0x00FF);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xAF, &Data);
@@ -1546,8 +1543,8 @@ ErrorStatus MAX17320_Read_nDoubleReg (I2C_TypeDef *I2Cx, MAX17320_RegDataEEPROME
 	Struct->DeadTrgRt = (Data & 0xF000) >> 12;
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xE3, &Data);
-	Struct->Vdesign = (int8_t) (Data & 0xFF00) >> 8;
-	Struct->Vminsys = (int8_t) (Data & 0x00FF);
+	Struct->Vdesign = (uint8_t) ((Data & 0xFF00) >> 8);
+	Struct->Vminsys = (uint8_t) (Data & 0x00FF);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xE6, &Data);
 	Struct->ManfctrDate = (uint16_t) (Data);
@@ -1636,13 +1633,16 @@ ErrorStatus MAX17320_Write_FuelGaugeReset (I2C_TypeDef *I2Cx) {
 	Error = Error + I2C_Write_MAX17320(I2Cx, 0x6C, I2C_SIZE_REG_ADDR_U8, 0xAB, 0x8000);
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0xAB, &Data);
 	POR_bit = (Data & 0x8000) >> 15;
-	while((POR_bit != 0) || (attempt < 10)){
+
+	while((POR_bit != 0) && (attempt < 10)){
 		Data = 0;
 		LL_mDelay(1);
 		Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0xAB, &Data);
 		POR_bit = (Data & 0x8000) >> 15;
 		attempt++;
 	}
+
+
 	if(POR_bit != 0){
 		Error--;
 	}
@@ -1668,7 +1668,7 @@ ErrorStatus MAX17320_Write_ON_OFF_CHRG_FET (I2C_TypeDef *I2Cx, uint8_t Chg_key) 
 	uint16_t Data_key = 0, Data = 0;
 	int8_t Error = 0;
 
-	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x61, &Data_key);
+	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x61, &Data);
 
 	Data_key = (uint16_t)(Data & 0x0300);
 
@@ -1708,7 +1708,7 @@ ErrorStatus MAX17320_Write_ON_OFF_DCHRG_FET (I2C_TypeDef *I2Cx, uint8_t Dchg_key
 	uint16_t Data_key = 0, Data = 0;
 	int8_t Error = 0;
 
-	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x61, &Data_key);
+	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x61, &Data);
 
 	Data_key = (uint16_t)(Data & 0x0300);
 
@@ -1928,14 +1928,14 @@ ErrorStatus MAX17320_Read_Br_Voltage_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchData
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0xD4, &Data);
 	Struct->AvgCell1_Reg = (uint16_t) (Data);
 	Data = 0;
-	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0xD1, &Data);
+	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0xD3, &Data);
 	Struct->AvgCell4_Reg = (uint16_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0xDA, &Data);
 	Struct->Batt_Reg = (uint16_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x08, &Data);
-	Struct->MaxVCELL_Reg = (uint8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxVCELL_Reg = (uint8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinVCELL_Reg = (uint8_t) (Data & 0x00FF);
 
 	if (Error == 0) {
@@ -2017,7 +2017,7 @@ ErrorStatus MAX17320_Read_Br_Current_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchData
 	Struct->AvgCurr_Reg = (int16_t) (Data);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x0A, &Data);
-	Struct->MaxCurr_Reg = (int8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxCurr_Reg = (int8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinCurr_Reg = (int8_t) (Data & 0x00FF);
 
 	if (Error == 0) {
@@ -2034,20 +2034,20 @@ ErrorStatus MAX17320_Read_Br_Current_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchData
  * @param  Rsense - Value of current shunt in mOhm
  * @retval 0 - SUCCESS, -1 - ERROR
  */
-ErrorStatus MAX17320_Read_Br_Current_mA (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, uint8_t Rsense) {
+ErrorStatus MAX17320_Read_Br_Current_mA (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, float Rsense) {
 
 	uint16_t Data = 0;
 	int8_t Error = 0;
 
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x1C, &Data);
-	Struct->Curr_mA = (int16_t) ((int16_t) Data * MAX17320_LSB_mA / Rsense);
+	Struct->Curr_mA = (int16_t) ( (((float)(int16_t)Data) * ((float)MAX17320_LSB_mA)) / Rsense );
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x1D, &Data);
-	Struct->AvgCurr_mA = (int16_t) ((int16_t) Data * MAX17320_LSB_mA / Rsense);
+	Struct->AvgCurr_mA = (int16_t) ( (((float)(int16_t)Data) * ((float)MAX17320_LSB_mA)) / Rsense );
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x0A, &Data);
-	Struct->MaxCurr_mA = (int32_t) (((Data & 0xFF00) >> 8) * 0.4 / Rsense * 1000);
-	Struct->MinCurr_mA = (int32_t) ((int8_t)((Data & 0x00FF)) * 0.4 / Rsense * 1000);
+	Struct->MaxCurr_mA = (int32_t) ( ((float)(int16_t)((Data & 0xFF00)>> 8)) * 0.4 / Rsense * 1000 );
+	Struct->MinCurr_mA = (int32_t) ( ((float)(int16_t)(Data & 0x00FF))  * 0.4 / Rsense * 1000 );
 
 	if (Error == 0) {
 		return SUCCESS;
@@ -2084,19 +2084,21 @@ ErrorStatus MAX17320_Read_Br_Pwr_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchData *St
  * @brief  Read Branch Power Measurement in mW (0B1h, 0B3h). This registers contains a Power Measurement data.
  * @param  I2Cx - Port I2C
  * @param  Struct - Returned struct with status data
- * @param  Rsense - Value of current shunt in mOhm
  * @retval 0 - SUCCESS, -1 - ERROR
  */
-ErrorStatus MAX17320_Read_Br_Pwr_mW (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, uint8_t Count_Battery) {
+ErrorStatus MAX17320_Read_Br_Pwr_mW (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, uint8_t Count_Battery, float Rsense) {
 
 	uint16_t Data = 0;
 	int8_t Error = 0;
+	float Coefficient = 0;
+
+	Coefficient = 1.6 * ((float)(5/((float)(Rsense))) * (float)Count_Battery);
 
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0xB1, &Data);
-	Struct->Pwr_mW = (int16_t) ((int16_t) Data * 1.6 * Count_Battery);
+	Struct->Pwr_mW = (int32_t) (  ((float)((int16_t)Data)) * Coefficient);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0xB3, &Data);
-	Struct->AvgPwr_mW = (int16_t) ((int16_t) Data * 1.6 * Count_Battery);
+	Struct->AvgPwr_mW = (int32_t) (  ((float)((int16_t)Data)) * Coefficient);
 
 	if (Error == 0) {
 		return SUCCESS;
@@ -2118,7 +2120,7 @@ ErrorStatus MAX17320_Read_Br_Temp_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchData *S
 	int8_t Error = 0;
 
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x09, &Data);
-	Struct->MaxTemp_Reg = (int8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxTemp_Reg = (int8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinTemp_Reg = (int8_t) (Data & 0x00FF);
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x34, &Data);
 	Struct->DieTemp_Reg = (int16_t) (Data);
@@ -2181,46 +2183,46 @@ ErrorStatus MAX17320_Read_Br_Temp_Dg (I2C_TypeDef *I2Cx, MAX17320_BranchData *St
 	int8_t Error = 0;
 
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x09, &Data);
-	Struct->MaxTemp_Dg = (int8_t) (Data & 0xFF00) >> 8;
+	Struct->MaxTemp_Dg = (int8_t) ((Data & 0xFF00) >> 8);
 	Struct->MinTemp_Dg = (int8_t) (Data & 0x00FF);
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x34, &Data);
-	Struct->DieTemp_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+	Struct->DieTemp_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x40, &Data);
-	Struct->AvgDieTemp_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+	Struct->AvgDieTemp_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 	Data = 0;
 	if ((NumTermistors == MAX17320_1_termistors) || (NumTermistors == MAX17320_2_termistors)
 			|| (NumTermistors == MAX17320_3_termistors) || (NumTermistors == MAX17320_4_termistors)) {
 		Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0x3A, &Data);
-		Struct->Temp1_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+		Struct->Temp1_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 		Data = 0;
 		Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0x36, &Data);
-		Struct->AvgTemp1_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+		Struct->AvgTemp1_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 		Data = 0;
 	}
 	if ((NumTermistors == MAX17320_2_termistors) || (NumTermistors == MAX17320_3_termistors)
 			|| (NumTermistors == MAX17320_4_termistors)) {
 		Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0x39, &Data);
-		Struct->Temp2_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+		Struct->Temp2_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 		Data = 0;
 		Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0x35, &Data);
-		Struct->AvgTemp2_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+		Struct->AvgTemp2_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 		Data = 0;
 	}
 	if ((NumTermistors == MAX17320_3_termistors) || (NumTermistors == MAX17320_4_termistors)) {
 		Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0x38, &Data);
-		Struct->Temp3_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+		Struct->Temp3_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 		Data = 0;
 		Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0x34, &Data);
-		Struct->AvgTemp3_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+		Struct->AvgTemp3_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 		Data = 0;
 	}
 	if ((NumTermistors == MAX17320_3_termistors) || (NumTermistors == MAX17320_4_termistors)) {
 		Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0x37, &Data);
-		Struct->Temp4_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+		Struct->Temp4_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 		Data = 0;
 		Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0x33, &Data);
-		Struct->AvgTemp4_Dg = (int16_t) (Data * MAX17320_LSB_degree);
+		Struct->AvgTemp4_Dg = (int16_t) ((double)(int16_t)Data * (double)MAX17320_LSB_degree);
 		Data = 0;
 	}
 
@@ -2280,31 +2282,31 @@ ErrorStatus MAX17320_Read_Br_GaugeOut_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchDat
  * @param  Rsense - Value of current shunt in mOhm
  * @retval 0 - SUCCESS, -1 - ERROR
  */
-ErrorStatus MAX17320_Read_Br_GaugeOut_mAh (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, uint8_t Rsense) {
+ErrorStatus MAX17320_Read_Br_GaugeOut_mAh (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, float Rsense) {
 
 	uint16_t Data = 0;
 	int8_t Error = 0;
 
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x05, &Data);
-	Struct->RepCap_mAh = (uint16_t) (Data * MAX17320_LSB_mAh / Rsense);
+	Struct->RepCap_mAh = (uint16_t) ( (((float)Data) * ((float)MAX17320_LSB_mAh)) / Rsense );
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x06, &Data);
-	Struct->RepSOC_Per = (uint16_t) (Data * MAX17320_LSB_degree);
+	Struct->RepSOC_Per = (uint16_t) ( ((float)Data) * ((float)MAX17320_LSB_degree) );
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x07, &Data);
-	Struct->Age_Dg = (uint16_t) (Data * MAX17320_LSB_degree);
+	Struct->Age_Dg = (uint16_t) ( ((float)Data) * ((float)MAX17320_LSB_degree) );
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x17, &Data);
-	Struct->Cycles_Cn = (uint16_t) (Data * 0.25);
+	Struct->Cycles_Cn = (uint16_t) ( ((float)Data) * 0.25 );
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x14, &Data);
-	Struct->RCell_mOhm = (uint16_t) (Data * MAX17320_LSB_mOhm);
+	Struct->RCell_mOhm = (uint16_t) ( ((float)Data) * MAX17320_LSB_mOhm );
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0xB2, &Data);
-	Struct->VRipple_mV = (uint16_t) (Data * MAX17320_LSB_mVrip);
+	Struct->VRipple_mV = (uint16_t) ( ((float)Data) * MAX17320_LSB_mVrip );
 	Data = 0;
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x16, 0xA8, &Data);
-	Struct->LeakCurr_mA = (uint16_t)(((uint8_t)(Data & 0x0ff)) * MAX17320_LSB_mA / Rsense);
+	Struct->LeakCurr_mA = (uint16_t) ( (((float)(Data & 0x00FF)) * ((float)MAX17320_LSB_mA)) / Rsense );
 	Struct->LDet = (Data & 0x0200) >> 9;
 
 	if (Error == 0) {
@@ -2323,12 +2325,12 @@ ErrorStatus MAX17320_Read_Br_GaugeOut_mAh (I2C_TypeDef *I2Cx, MAX17320_BranchDat
  * @param  Rsense - Value of current shunt in mOhm
  * @retval 0 - SUCCESS, -1 - ERROR
  */
-ErrorStatus MAX17320_WriteAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, uint8_t Rsense) {
+ErrorStatus MAX17320_WriteAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, float Rsense) {
 
 	uint16_t Data_key = 0, Data = 0;
 	int8_t Error = 0;
 
-	Data = AccmCharge * Rsense / MAX17320_LSB_mAh ;
+	Data = (uint16_t)((float)AccmCharge * Rsense) / ((float)MAX17320_LSB_mAh);
 
 	Error = Error + I2C_Read_MAX17320(I2Cx, 0x6C, 0x61, &Data_key);
 
@@ -2339,7 +2341,8 @@ ErrorStatus MAX17320_WriteAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, ui
 	Error = Error + I2C_Write_MAX17320(I2Cx, 0x6C, I2C_SIZE_REG_ADDR_U8, 0x61, Data_key);
 	LL_mDelay(1);
 	Error = Error + I2C_Write_MAX17320(I2Cx, 0x6C, I2C_SIZE_REG_ADDR_U8, 0x05, Data);
-	Data = PBM_T1_MAX_BATT_CAP * Rsense / MAX17320_LSB_mAh ;
+
+	Data =(uint16_t) ((((float)PBM_T1_MAX_BATT_CAP) * Rsense) / ((float)MAX17320_LSB_mAh) );
 	Error = Error + I2C_Write_MAX17320(I2Cx, 0x6C, I2C_SIZE_REG_ADDR_U8, 0x10, Data);
 	Data_key = (Data_key | 0x00F9);
 	Error = Error + I2C_Write_MAX17320(I2Cx, 0x6C, I2C_SIZE_REG_ADDR_U8, 0x61, Data_key);
@@ -2372,7 +2375,7 @@ ErrorStatus MAX17320_WriteAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, ui
  * @param  Rsense - Value of current shunt in mOhm
  * @retval 0 - SUCCESS, -1 - ERROR
  */
-ErrorStatus MAX17320_WriteAutoAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, uint8_t Rsense) {
+ErrorStatus MAX17320_WriteAutoAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, float Rsense) {
 
 	uint16_t Data_key = 0, Data = 0;
 	int8_t Error = 0;

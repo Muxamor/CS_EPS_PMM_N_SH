@@ -41,8 +41,8 @@ typedef struct  // Structure for PBM data
 	int16_t AverageCurrent;					// Register average charge/discharge current level over the preceding ?s in mA.
 	int16_t MaxCurr;						// MaxCurr value. Maximum Current register reading (0.40mV resolution).
 	int16_t MinCurr;						// MinCurr value. Minimum Current register reading (0.40mV resolution).
-	int16_t Power;							// Register power level over the preceding 351ms in mW.
-	int16_t AveragePower;					// Register average power level over the preceding ?s in mW.
+	int32_t Power;							// Register power level over the preceding 351ms in mW.
+	int32_t AveragePower;					// Register average power level over the preceding ?s in mW.
 	int8_t Temperature;						// Register temperature of MAX17320 in °C.
 	uint8_t RelativeCapacity_Perc;			// Register active relative Capacity in %.
 	uint16_t AbcoluteCapacity_mAh;			// Register accumulate charge of battery's in mAh.

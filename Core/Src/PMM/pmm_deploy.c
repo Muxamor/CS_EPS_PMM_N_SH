@@ -399,13 +399,15 @@ ErrorStatus PMM_Deploy_Burn_PWR_Ch( _EPS_Param eps_p, uint8_t attempt_burn , uin
         }
 
         while( ( (uint32_t)(SysTick_Counter - start_burn_time) ) < deploy_burn_timeout ){
-            error_status += PMM_Deploy_check_Lim_SW( eps_p,  burn_pwr_ch_num, ret_state_limit_switch_1, ret_state_limit_switch_2 );
+        	error_I2C = PMM_Deploy_check_Lim_SW( eps_p,  burn_pwr_ch_num, ret_state_limit_switch_1, ret_state_limit_switch_2 );
             LL_IWDG_ReloadCounter(IWDG);
             if( (*ret_state_limit_switch_1 == 1) && ( *ret_state_limit_switch_2 == 1) ){
                 break;
             }
         }
     }
+
+    error_status = error_status + error_I2C;
 
     i = 0;
     error_I2C = ERROR_N;
@@ -509,7 +511,7 @@ ErrorStatus PMM_Deploy_check_Lim_SW( _EPS_Param eps_p, uint8_t burn_pwr_ch_num, 
 
         eps_p.eps_pmm_ptr-> Error_I2C_Deploy_ADC = SUCCESS;
         //Parsing the received data
-        if( ADC_ch_meas < 0.35 ){
+        if( ADC_ch_meas <= 0.35 ){
             //all Limit Switch close
             *ret_state_limit_switch_1 = 0;
             *ret_state_limit_switch_2 = 0;
@@ -531,7 +533,7 @@ ErrorStatus PMM_Deploy_check_Lim_SW( _EPS_Param eps_p, uint8_t burn_pwr_ch_num, 
                 eps_p.eps_pmm_ptr->Deploy_Ch4_Lim_SW_2 = 0;
             }
 
-        }else if((ADC_ch_meas > 0.35) && (ADC_ch_meas < 0.7)){
+        }else if((ADC_ch_meas > 0.35) && (ADC_ch_meas <= 0.7)){
             //2k open, 1k close Limit Switch
             *ret_state_limit_switch_1 = 1;
             *ret_state_limit_switch_2 = 0;
@@ -553,7 +555,7 @@ ErrorStatus PMM_Deploy_check_Lim_SW( _EPS_Param eps_p, uint8_t burn_pwr_ch_num, 
                 eps_p.eps_pmm_ptr->Deploy_Ch4_Lim_SW_2 = 0;
             }
 
-        }else if((ADC_ch_meas > 0.7) && (ADC_ch_meas < 1.1)){
+        }else if((ADC_ch_meas > 0.7) && (ADC_ch_meas <= 1.1)){
             //2k close, 1k open Limit Switch
             *ret_state_limit_switch_1 = 0;
             *ret_state_limit_switch_2 = 1;

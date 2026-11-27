@@ -15,12 +15,12 @@ extern "C" {
 #define MAX17320_2_termistors	2			// 2 termistors in branch.
 #define MAX17320_3_termistors	3			// 3 termistors in branch.
 #define MAX17320_4_termistors	4			// 4 termistors in branch.
-#define MAX17320_LSB_mV        	0.078125   	// LSB for voltage 0.078125mV per bit
-#define MAX17320_LSB_degree		0.00390625	// LSB for temperature and %.
-#define MAX17320_LSB_mA			1.5625		// LSB for current 0.0015625mV/RSENSE per bit
+#define MAX17320_LSB_mV        	0.078125f   	// LSB for voltage 0.078125mV per bit
+#define MAX17320_LSB_degree		0.00390625f	// LSB for temperature and %.
+#define MAX17320_LSB_mA			1.5625f		// LSB for current 0.0015625mV/RSENSE per bit
 #define MAX17320_LSB_mAh		5			// LSB for capacity 0.005mAh/RSENSE per bit
-#define MAX17320_LSB_mOhm		0.244140625	// LSB for resistance 1/4096 mOhm per bit
-#define MAX17320_LSB_mVrip		0.009765625	// LSB for  voltage Vripple 1.25mV/128 per bit
+#define MAX17320_LSB_mOhm		0.244140625f	// LSB for resistance 1/4096 mOhm per bit
+#define MAX17320_LSB_mVrip		0.009765625f	// LSB for  voltage Vripple 1.25mV/128 per bit
 
 
 typedef struct // The register data
@@ -284,7 +284,7 @@ typedef struct // The register data
 	uint8_t Twarm ; 		// Twarm Register. Warm temperature threshold, giving an extra temperature region for changing charging current and charging voltage control.
 	uint8_t TpermFailHot; 	// TpermFailHot Register. If enabled, the IC goes into permanent failure mode, and permanently disables the charge FET or blows the fuse (if installed).
 	uint8_t CheckSum; 		// CheckSum Register. Protector NVM CheckSum.
-	uint8_t LeakCurrent; 	// LeakCurrent Register. Reported Leak Current is an unsigned 15-bit leakage current.
+	uint16_t LeakCurrent; 	// LeakCurrent Register. Reported Leak Current is an unsigned 15-bit leakage current.
 	uint16_t FullCapRep; 	// FullCapRep Register. This register reports the full capacity that goes with RepCap.
 	int8_t MaxCurr; 		// MaxCurr Register. Maximum Current register reading (0.40mV resolution).
 	int8_t MinCurr; 		// MinCurr Register. Minimum Current register reading (0.40mV resolution).
@@ -610,8 +610,8 @@ typedef struct // The Battery Branch Data
 	int32_t MinCurr_mA;		// MinCurr value. Minimum Current register reading (0.40mV resolution).
 	int16_t Pwr_Reg; 		// Pwr Register. Registers contains instantaneous power calculation from immediate current and voltage.
 	int16_t AvgPwr_Reg; 	// AvgPwr Register. Registers contains filtered Average Power from the power register.
-	int16_t Pwr_mW; 		// Pwr value. Registers contains instantaneous power calculation from immediate current and voltage.
-	int16_t AvgPwr_mW; 		// AvgPwr value. Registers contains filtered Average Power from the power register.
+	int32_t Pwr_mW; 		// Pwr value. Registers contains instantaneous power calculation from immediate current and voltage.
+	int32_t AvgPwr_mW; 		// AvgPwr value. Registers contains filtered Average Power from the power register.
 	int8_t MaxTemp_Reg; 	// MaxTemp Register. Maximum Temp register reading (1ºC resolution).
 	int8_t MinTemp_Reg; 	// MinTemp Register. Minimum Temp register reading (1ºC resolution).
 	int16_t DieTemp_Reg; 	// DieTemp Register. This register displays die temperature in degrees Celsius.
@@ -743,11 +743,11 @@ ErrorStatus MAX17320_Read_Br_Voltage_mV (I2C_TypeDef *I2Cx, MAX17320_BranchData 
 
 ErrorStatus MAX17320_Read_Br_Current_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct);
 
-ErrorStatus MAX17320_Read_Br_Current_mA (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, uint8_t Rsense);
+ErrorStatus MAX17320_Read_Br_Current_mA (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, float Rsense);
 
 ErrorStatus MAX17320_Read_Br_Pwr_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct);
 
-ErrorStatus MAX17320_Read_Br_Pwr_mW (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, uint8_t Count_Battery);
+ErrorStatus MAX17320_Read_Br_Pwr_mW (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, uint8_t Count_Battery, float Rsense);
 
 ErrorStatus MAX17320_Read_Br_Temp_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, uint8_t NumTermistors);
 
@@ -755,11 +755,11 @@ ErrorStatus MAX17320_Read_Br_Temp_Dg (I2C_TypeDef *I2Cx, MAX17320_BranchData *St
 
 ErrorStatus MAX17320_Read_Br_GaugeOut_Reg (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct);
 
-ErrorStatus MAX17320_Read_Br_GaugeOut_mAh (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, uint8_t Rsense);
+ErrorStatus MAX17320_Read_Br_GaugeOut_mAh (I2C_TypeDef *I2Cx, MAX17320_BranchData *Struct, float Rsense);
 
-ErrorStatus MAX17320_WriteAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, uint8_t Rsense);
+ErrorStatus MAX17320_WriteAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, float Rsense);
 
-ErrorStatus MAX17320_WriteAutoAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, uint8_t Rsense);
+ErrorStatus MAX17320_WriteAutoAccmCharge (I2C_TypeDef *I2Cx, uint16_t AccmCharge, float Rsense);
 
 #ifdef __cplusplus
 }

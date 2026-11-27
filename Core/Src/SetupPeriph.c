@@ -146,7 +146,11 @@ void SystemClock_Config(uint32_t CPU_Speed) {
         /* Enable LSI for enable WDG */
         LL_RCC_LSI_Enable();
         /* Wait till LSI is ready */
-        while (LL_RCC_LSI_IsReady() != 1) {
+        //while (LL_RCC_LSI_IsReady() != 1) {
+        //}
+        down_counter = 500000;
+        while ((LL_RCC_LSI_IsReady() != 1) && (down_counter != 0)) {
+        	down_counter--;
         }
 
         if (HSE_Fault == 0) {

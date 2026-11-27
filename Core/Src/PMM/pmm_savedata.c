@@ -546,7 +546,7 @@ ErrorStatus PMM_Sync_and_Save_Settings_A_P_CPU( _EPS_Param eps_p ){
         //Save setting to FRAM for Active and Passive CPU
         error_status = PMM_FRAM_write_data(PMM_I2Cx_FRAM1, PMM_I2Cx_FRAM2, PMM_I2CADDR_FRAM1, PMM_I2CADDR_FRAM2, eps_p);
 
-        if(error_status == SUCCESS ){
+        if( eps_p.eps_pmm_ptr->Error_FRAM1 == SUCCESS || eps_p.eps_pmm_ptr->Error_FRAM2 == SUCCESS ){
         	eps_p.eps_pmm_ptr->PMM_save_conf_flag = RESET;
         	eps_p.eps_pdm_ptr->PDM_save_conf_flag = RESET;
         	eps_p.eps_pam_ptr->PAM_save_conf_flag = RESET;
