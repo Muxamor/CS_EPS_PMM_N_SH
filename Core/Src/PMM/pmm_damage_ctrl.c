@@ -304,6 +304,9 @@ void PMM_ReInit_EPS( _EPS_Param eps_p ){
         if( (eps_p.eps_pmm_ptr->Active_CPU == CPUmain_Active && eps_p.eps_pmm_ptr->Main_Backup_mode_CPU == CPUmain) ||
                 (eps_p.eps_pmm_ptr->Active_CPU == CPUbackup_Active && eps_p.eps_pmm_ptr->Main_Backup_mode_CPU == CPUbackup) ){
 
+        	I2C3_Init();
+        	I2C4_Init();
+
             if( eps_p.eps_pmm_ptr->EPS_Mode == EPS_COMBAT_MODE && eps_p.eps_pmm_ptr->Deploy_stage == 0 ){
                 PDM_PWR_Down_init( eps_p.eps_pdm_ptr );
 
