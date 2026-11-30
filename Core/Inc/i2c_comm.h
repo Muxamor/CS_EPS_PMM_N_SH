@@ -5,6 +5,8 @@
 extern "C" {
 #endif
 
+#include "stm32l4xx.h"
+
 #define I2C_TIMEOUT 1000 // 400kHz - 150, 100kHz - 600.
 
 #define I2C_SIZE_REG_ADDR_U8  	1 
@@ -14,12 +16,12 @@ extern "C" {
 
 /*
 typedef enum {
-  ERROR_N = -1,	
+  ERROR = -1,
   SUCCESS = 0,
   ERROR = !SUCCESS,
 } ErrorStatus; */
 
-ErrorStatus I2C_check_flag(uint32_t (*I2C_check_flag)(I2C_TypeDef *), I2C_TypeDef *I2Cx, uint8_t flag_state); 
+ErrorStatus I2C_check_flag(uint32_t (*I2C_check_flag)(I2C_TypeDef *), I2C_TypeDef *I2Cx, uint8_t flag_state);
 void I2C_Clear_Error_Flags(I2C_TypeDef *I2Cx);
 
 ErrorStatus I2C_Read_byte_directly_St(I2C_TypeDef *I2Cx, uint8_t SlaveAddr, uint8_t *data);
